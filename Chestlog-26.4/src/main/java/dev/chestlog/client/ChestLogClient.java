@@ -52,7 +52,7 @@ public class ChestLogClient implements ClientModInitializer {
                                 b -> ClientPlayNetworking.send(new RequestLogC2S()))
                         .bounds(left + GUI_WIDTH + 4, top + 6, 40, 20)
                         .build();
-                Screens.getButtons(screen).add(button);
+                Screens.getWidgets(screen).add(button);
             }
         });
     }
