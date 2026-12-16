@@ -7,10 +7,10 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.inventory.ClickType;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -29,7 +29,7 @@ public abstract class AbstractContainerMenuMixin {
     private ChestLogState.Entry chestlog$current;
 
     @Inject(method = "clicked", at = @At("HEAD"))
-    private void chestlog$head(int slotId, int button, ClickType clickType,
+    private void chestlog$head(int slotId, int button, @Coerce Object clickType,
                                Player player, CallbackInfo ci) {
         chestlog$before = null;
         if (!(player instanceof ServerPlayer)) return;
@@ -40,7 +40,7 @@ public abstract class AbstractContainerMenuMixin {
     }
 
     @Inject(method = "clicked", at = @At("RETURN"))
-    private void chestlog$return(int slotId, int button, ClickType clickType,
+    private void chestlog$return(int slotId, int button, @Coerce Object clickType,
                                  Player player, CallbackInfo ci) {
         Map<String, Integer> before = chestlog$before;
         chestlog$before = null;
